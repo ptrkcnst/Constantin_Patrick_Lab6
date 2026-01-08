@@ -1,0 +1,27 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Borrowings";
+}
+<h1>Borrowings</h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Member</th>
+            <th>Book</th>
+            <th>Author</th>
+            <th>Return Date</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Borrowing)
+{
+        <tr>
+            <td>@(item.Member == null ? "" : item.Member.FullName)</td>
+            <td>@(item.Book == null ? "" : item.Book.Title)</td>
+            <td>@(item.Book == null || item.Book.Author == null ? "" : item.Book.Author.FullName)</td>
+            <td>@item.ReturnDate.ToShortDateString()</td>
+        </tr>
+}
+    </tbody>
+</table>

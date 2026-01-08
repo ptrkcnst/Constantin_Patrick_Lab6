@@ -1,0 +1,37 @@
+@page "{id:int?}"
+@model IndexModel
+@{
+    ViewData["Title"] = "Publishers";
+}
+<h1>Publishers</h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Publisher</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.PublisherData.Publishers)
+{
+    string selectedRow = item.ID == Model.PublisherID ? "table-success" : "";
+        <tr class="@selectedRow">
+            <td>@item.PublisherName</td>
+            <td><a asp-page="./Index" asp-route-id="@item.ID">Select</a></td>
+        </tr>
+}
+    </tbody>
+</table>
+
+@if (Model.PublisherData.Books != null)
+{
+    <h3>Books Edited by Selected Publisher</h3>
+    <table class="table">
+        <tbody>
+@foreach (var b in Model.PublisherData.Books)
+{
+            <tr><td>@b.Title - @(b.Author == null ? "" : b.Author.FullName)</td></tr>
+}
+        </tbody>
+    </table>
+}
